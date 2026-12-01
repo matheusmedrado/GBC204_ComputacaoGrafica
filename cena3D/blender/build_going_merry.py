@@ -609,16 +609,28 @@ def main():
     for obj in ship_col.objects:
         obj.select_set(True)
 
-    bpy.ops.export_scene.obj(
-        filepath=str(OBJ_PATH),
-        use_selection=True,
-        use_materials=True,
-        use_normals=True,
-        use_triangles=True,
-        use_uvs=False,
-        axis_forward="-Z",
-        axis_up="Y",
-    )
+    if hasattr(bpy.types, "WM_OT_obj_export"):
+        bpy.ops.wm.obj_export(
+            filepath=str(OBJ_PATH),
+            export_selected_objects=True,
+            export_materials=True,
+            export_normals=True,
+            export_triangulated_mesh=True,
+            export_uv=False,
+            forward_axis="NEGATIVE_Z",
+            up_axis="Y",
+        )
+    else:
+        bpy.ops.export_scene.obj(
+            filepath=str(OBJ_PATH),
+            use_selection=True,
+            use_materials=True,
+            use_normals=True,
+            use_triangles=True,
+            use_uvs=False,
+            axis_forward="-Z",
+            axis_up="Y",
+        )
     print(f"Salvo: {BLEND_PATH}")
     print(f"Exportado: {OBJ_PATH}")
 
