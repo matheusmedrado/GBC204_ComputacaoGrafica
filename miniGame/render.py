@@ -3,7 +3,8 @@ import math
 import numpy as np
 
 from .font import draw_text, text_width
-from .game import HEIGHT, MARINE_HULL, MAX_HP, PLAYER_COOLDOWN, SEA_TOP, SUNNY, SUNNY_HULL, WIDTH, ship_matrix
+from .game import (HEIGHT, MARINE_HULL, MAX_HP, PLAYER_COOLDOWN, SEA_BOTTOM, SEA_TOP, SUNNY, SUNNY_HULL,
+                   WIDTH, ship_matrix)
 from .raster import bresenham_line, draw_circle, draw_line, fill_circle, fill_polygon
 from .transform import apply, translation
 
@@ -17,7 +18,6 @@ MUTED = (151, 191, 196)
 GOLD = (255, 200, 86)
 RED = (243, 110, 91)
 CREAM = (255, 228, 155)
-SEA_BOTTOM = HEIGHT - 30
 
 
 def sea_background():

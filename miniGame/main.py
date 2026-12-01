@@ -1,6 +1,13 @@
+import sys
+from pathlib import Path
+
 import glfw
 from OpenGL.GL import (GL_COLOR_BUFFER_BIT, GL_RGB, GL_UNPACK_ALIGNMENT, GL_UNSIGNED_BYTE,
                        glClear, glDrawPixels, glPixelStorei, glPixelZoom, glViewport, glWindowPos2i)
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    __package__ = "miniGame"
 
 from .controls import Controls
 from .framebuffer import Framebuffer

@@ -5,7 +5,7 @@ import unittest
 import glfw
 
 from miniGame.controls import InputFrame
-from miniGame.game import MAX_HP, SUNNY, Ball, Game, Marine
+from miniGame.game import MAX_HP, SEA_BOTTOM, SEA_TOP, SUNNY, Ball, Game, Marine
 
 STEP = 1 / 60
 
@@ -31,6 +31,22 @@ class GameTests(unittest.TestCase):
         for _ in range(14):
             self.game.update(STEP, inputs(keys=[glfw.KEY_SPACE]))
         self.assertEqual(len(self.game.balls), 2)
+
+    def test_mouse_aim_and_click_ignore_both_hud_bars(self):
+        initial_angle = self.game.angle
+        for y in (SEA_TOP - 1, SEA_BOTTOM, SEA_BOTTOM + 12):
+            with self.subTest(y=y):
+                pos = (SUNNY[0] + 100, y)
+                self.game.update(STEP, inputs(mouse=pos))
+                self.assertEqual(self.game.angle, initial_angle)
+                self.game.update(STEP, inputs(mouse=pos, clicks=[(glfw.MOUSE_BUTTON_LEFT, pos)]))
+                self.assertEqual(self.game.angle, initial_angle)
+                self.assertFalse(self.game.balls)
+
+        pos = (SUNNY[0] + 100, SEA_BOTTOM - 1)
+        self.game.update(STEP, inputs(mouse=pos, clicks=[(glfw.MOUSE_BUTTON_LEFT, pos)]))
+        self.assertNotEqual(self.game.angle, initial_angle)
+        self.assertEqual(len(self.game.balls), 1)
 
     def test_ball_sinks_marine_and_finishes_wave(self):
         self.game.remaining = 0

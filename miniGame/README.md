@@ -9,13 +9,14 @@ Mini game 2D inspirado em **One Piece**. O Thousand Sunny fica no centro do mar,
 Precisa de Python 3.11 ou mais novo. Na raiz do repositório:
 
 ```bash
+cd miniGame
 python3 -m venv .venv
 source .venv/bin/activate        # no Windows: .venv\Scripts\activate
-pip install -r miniGame/requirements.txt
-python -m miniGame.main
+pip install -r requirements.txt
+python main.py
 ```
 
-No Windows, use `python` no lugar de `python3`.
+No Windows, use `python` no lugar de `python3`. Com o ambiente ativado, também dá para rodar pela raiz com `python miniGame/main.py` ou `python -m miniGame.main`.
 
 ## Como jogar
 
@@ -43,6 +44,8 @@ No Windows, use `python` no lugar de `python3`.
 | Eventos de teclado e mouse em tempo real | `controls.py`: callbacks do GLFW para teclas pressionadas, posição do mouse e cliques |
 
 ## Testes
+
+Na raiz do repositório, com o ambiente ativado:
 
 ```bash
 python -m unittest discover -s miniGame/tests

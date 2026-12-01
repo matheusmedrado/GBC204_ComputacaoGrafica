@@ -9,6 +9,7 @@ from .transform import apply, compose, rotation, scale, translation
 
 WIDTH, HEIGHT = 800, 600
 SEA_TOP = 88
+SEA_BOTTOM = HEIGHT - 30
 SUNNY = (400, 343)
 SUNNY_HULL = [(-71, -14), (-57, -29), (38, -32), (70, -19), (78, 0),
               (59, 21), (32, 30), (-56, 26), (-72, 12)]
@@ -21,6 +22,11 @@ PLAYER_COOLDOWN = 0.22
 
 def heading(origin, target):
     return math.atan2(target[1] - origin[1], target[0] - origin[0])
+
+
+def in_sea(point):
+    x, y = point
+    return 0 <= x < WIDTH and SEA_TOP <= y < SEA_BOTTOM
 
 
 def ship_matrix(x, y, angle, size=1):
@@ -131,12 +137,12 @@ class Game:
         keys = inputs.keys
         turn = bool(keys & {glfw.KEY_D, glfw.KEY_RIGHT}) - bool(keys & {glfw.KEY_A, glfw.KEY_LEFT})
         click = next((pos for button, pos in reversed(inputs.clicks)
-                      if button == glfw.MOUSE_BUTTON_LEFT and pos[1] >= SEA_TOP), None)
+                      if button == glfw.MOUSE_BUTTON_LEFT and in_sea(pos)), None)
         if click is not None and click != SUNNY:
             self.angle = heading(SUNNY, click)
         elif turn:
             self.angle = (self.angle + dt * turn * 2.8) % math.tau
-        elif inputs.mouse != self.last_mouse and inputs.mouse != SUNNY and inputs.mouse[1] >= SEA_TOP:
+        elif inputs.mouse != self.last_mouse and inputs.mouse != SUNNY and in_sea(inputs.mouse):
             self.angle = heading(SUNNY, inputs.mouse)
         self.last_mouse = inputs.mouse
         self.cooldown -= dt
