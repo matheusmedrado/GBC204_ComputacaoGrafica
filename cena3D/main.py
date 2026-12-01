@@ -4,9 +4,12 @@ import argparse
 from dataclasses import dataclass
 import math
 from pathlib import Path
+import struct
 import sys
+import zlib
 
 import glfw
+import numpy as np
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -54,12 +57,31 @@ def _format_title(camera, scene, mesh):
     )
 
 
+def _png_chunk(chunk_type, data):
+    crc = zlib.crc32(chunk_type + data) & 0xFFFFFFFF
+    return struct.pack(">I", len(data)) + chunk_type + data + struct.pack(">I", crc)
+
+
 def _save_png(path, rgb_array):
-    from PIL import Image
+    """Grava um array RGB uint8 (H, W, 3) em PNG usando apenas a biblioteca padrão."""
+    arr = np.ascontiguousarray(rgb_array, dtype=np.uint8)
+    height, width, channels = arr.shape
+    if channels != 3:
+        raise ValueError("Esperado array RGB de 3 canais")
+
+    # Cada linha começa com o byte de filtro 0 (None)
+    raw = b"".join(b"\x00" + arr[row].tobytes() for row in range(height))
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    png_bytes = (
+        b"\x89PNG\r\n\x1a\n"
+        + _png_chunk(b"IHDR", ihdr)
+        + _png_chunk(b"IDAT", zlib.compress(raw, level=6))
+        + _png_chunk(b"IEND", b"")
+    )
 
     out_path = Path(path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(rgb_array, mode="RGB").save(out_path)
+    out_path.write_bytes(png_bytes)
 
 
 def run(model_path=DEFAULT_MODEL, screenshot_path=None, preset="hero"):
