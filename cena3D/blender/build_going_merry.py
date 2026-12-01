@@ -47,10 +47,20 @@ def create_materials():
     materials = {}
     for name, (r, g, b) in PALETTE.items():
         mat = bpy.data.materials.new(name=name)
-        mat.use_nodes = False
+        roughness = 0.75 if name not in ("IronMetal", "WindowGlass") else 0.35
+        specular = 0.18 if name not in ("IronMetal", "WindowGlass") else 0.45
         mat.diffuse_color = (r, g, b, 1.0)
-        mat.specular_intensity = 0.18 if name not in ("IronMetal", "WindowGlass") else 0.45
-        mat.roughness = 0.75 if name not in ("IronMetal", "WindowGlass") else 0.35
+        mat.specular_intensity = specular
+        mat.roughness = roughness
+        mat.use_nodes = True
+        bsdf = mat.node_tree.nodes.get("Principled BSDF") if mat.node_tree else None
+        if bsdf is not None:
+            bsdf.inputs["Base Color"].default_value = (r, g, b, 1.0)
+            bsdf.inputs["Roughness"].default_value = roughness
+            if "Specular" in bsdf.inputs:
+                bsdf.inputs["Specular"].default_value = specular
+            elif "Specular IOR Level" in bsdf.inputs:
+                bsdf.inputs["Specular IOR Level"].default_value = specular
         materials[name] = mat
     return materials
 
