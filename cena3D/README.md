@@ -37,7 +37,7 @@ No Windows, use `python` no lugar de `python3`. Com o ambiente ativado, também 
 
 | Requisito | Onde |
 |---|---|
-| Modelo 3D criado no Blender | `assets/going_merry.blend` (arquivo fonte do Blender) e `blender/build_going_merry.py` (script `bpy`/`bmesh` que gera o `.blend` e exporta `assets/going_merry.obj` + `assets/going_merry.mtl`) |
+| Modelo 3D criado no Blender | `assets/going_merry.blend` (arquivo fonte do Blender) e `assets/going_merry.obj` + `assets/going_merry.mtl` (malha e materiais exportados) |
 | Pipeline 3D completo (modelo → mundo → view → projeção → viewport) | `math3d.py` (matrizes 4×4 e matriz normal), `renderer.py` (vertex shader `u_projection * u_view * u_model` e `glViewport` adaptado ao tamanho real do framebuffer) |
 | Transformações MVP | `renderer.py` (`ship_model_matrix` com translação + rotações X/Y/Z), `camera.py` (`view_matrix` e `projection_matrix`) |
 | Câmera controlável (órbita) | `camera.py` (`OrbitCamera`: órbita esférica com limite de pitch, zoom, pan e presets) e `controls.py` (callbacks GLFW de mouse, scroll e teclado) |
@@ -48,13 +48,7 @@ No Windows, use `python` no lugar de `python3`. Com o ambiente ativado, também 
 
 ## Modelo no Blender
 
-O arquivo `assets/going_merry.blend` contém o navio modelado em low-poly (casco de caravela, cabeça de carneiro com chifres na proa, convés, cabine da popa com janelas e timão, as três laranjeiras da Nami, mastro principal com vela enfunada e Jolly Roger dos Chapéus de Palha, mastro de mezena, canhões e âncora).
-
-Se quiser regenerar o `.blend` e os arquivos `.obj`/`.mtl` a partir do script com o Blender instalado:
-
-```bash
-blender --background --python cena3D/blender/build_going_merry.py
-```
+O arquivo `assets/going_merry.blend` contém o navio modelado em low-poly (casco de caravela, cabeça de carneiro com chifres na proa, convés, cabine da popa com janelas e timão, as três laranjeiras da Nami, mastro principal com vela enfunada e Jolly Roger dos Chapéus de Palha, mastro de mezena, canhões e âncora), exportado para Wavefront OBJ/MTL em `assets/going_merry.obj` e `assets/going_merry.mtl`.
 
 ## Testes
 
